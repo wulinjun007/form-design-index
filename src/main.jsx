@@ -2,12 +2,14 @@ import React,{useEffect,useState,useMemo,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 import {Bookmark,Download,Search,X,ArrowRight,ChevronDown,Check,LayoutGrid,List,Github,ArrowUpRight,Star,SlidersHorizontal,Sun,Moon,Menu,ChevronUp,Layers,PanelTop,Gamepad2,Braces,ScanSearch} from 'lucide-react'
 import Fuse from 'fuse.js'
-import {data,order,categories,statuses,byId,trending,markdown,chartMD,paths} from './catalog'
+import {curated,legacy,indexed,pretty,matchRepo,data,order,categories,statuses,byId,trending,markdown,chartMD,paths} from './catalog'
 import {Resource,External,Mark} from './Covers'
 import {Panels} from './Panels'
 import stackArt from './stack.webp'
 import wheelArt from './wheel.webp'
 import './style.css'
+import './expansion.css'
+import {Explorer,Studio} from './Workspace'
 
 const prefKey='form-index:favorites:v1'
 const themeKey='form-index:theme'
@@ -15,7 +17,18 @@ function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fa
 function store(key,v){try{localStorage.setItem(key,JSON.stringify(v));return true}catch{return false}}
 const searcher=new Fuse(data,{keys:['name','aliases','org','region','stack','category','description','tags','github','exercise'],threshold:.235,ignoreLocation:true})
 const sorts={rank:'推荐排序',name:'名称 A–Z',stars:'GitHub Star',latest:'最新收录'}
-const pages={explore:'设计资源',github:'GitHub 热榜',routes:'学习路线'}
+const pages={explore:'设计资源',repos:'GitHub 项目',studio:'AI 工作台',routes:'学习路线',github:'热榜'}
+const shelfNames={all:'全部资源',chosen:'编辑精选',cn:'中国 200',global:'海外 200'}
+const catNames={'AI 设计':'AI 去模板','组件框架':'组件库','规范工具':'规范与工具','2D':'2D 图形','3D':'3D 空间','图标字体':'图标与字体'}
+const synonyms={'组件库':'组件框架','规范库':'规范工具','去ai味':'AI 设计','动画':'动效','三维':'3D','二维':'2D'}
+const searchable=data.map(d=>[d.name,d.aliases,d.org,d.category,catNames[d.category],d.region,d.stack,d.description,d.github,d.tags.join(' '),d.exercise,d.url,d.group&&d.group+d.rank].join(' ').toLowerCase())
+function lookup(term){
+ if(!term)return data
+ if(synonyms[term.replace(/\s+/g,'')])return data.filter(d=>d.category===synonyms[term.replace(/\s+/g,'')])
+ const words=term.split(/\s+/)
+ const hits=data.filter((d,i)=>words.every(w=>searchable[i].includes(w)))
+ return hits.length?hits.sort((a,b)=>Number(b.name.toLowerCase()===term)-Number(a.name.toLowerCase()===term)||rank(a)-rank(b)):searcher.search(term,{limit:50}).map(r=>r.item)
+}
 const rank=d=>order.includes(d.id)?order.indexOf(d.id):d.id+100
 const params=new URLSearchParams(location.search)
 const item=byId(params.get('item'))
@@ -37,7 +50,7 @@ function Chart(){
 }
 function Routes({open}){
  return <section className="shell section routes" id="routes"><h2>学习路线</h2><p className="sub">选一个问题，沿着四个项目依次练习。</p><div className="path-grid">
-  {paths.map((path,i)=>{const Icon=[PanelTop,Braces,Layers,Gamepad2][i];return <button key={path.title} onClick={()=>open({type:'route',path})}><Icon size={30}/><h3>{path.title}</h3><p>{path.desc}</p><div>{path.ids.map(id=><Mark item={byId(id)} key={id}/>)}<span className="round"><ArrowRight size={20}/></span></div></button>})}
+  {paths.map((path,i)=>{const Icon=[Braces,Layers,Gamepad2,PanelTop,PanelTop,Braces,Layers,Gamepad2][i];return <button key={path.title} onClick={()=>open({type:'route',path})}><Icon size={30}/><h3>{path.title}</h3><p>{path.desc}</p><div>{path.ids.map(id=><Mark item={byId(id)} key={id}/>)}<span className="round"><ArrowRight size={20}/></span></div></button>})}
  </div></section>
 }
 function App(){
@@ -46,41 +59,49 @@ function App(){
  const [status,setStatus]=useState(statuses.includes(params.get('status'))?params.get('status'):statuses[0])
  const [sort,setSort]=useState(Object.hasOwn(sorts,params.get('sort'))?params.get('sort'):'rank')
  const [github,setGithub]=useState(params.get('github')==='1')
- const [layout,setLayout]=useState('grid'),[limit,setLimit]=useState(12)
+ const [scope,setScope]=useState(Object.hasOwn(shelfNames,params.get('scope'))?params.get('scope'):'all')
+ const [repoQ,setRepoQ]=useState(params.get('repo')||'')
+ const [custom,setCustom]=useState([])
+ const [rules,setRules]=useState([0,1,2,3,4]),[excluded,setExcluded]=useState([])
+ const [project,setProject]=useState(''),[scenario,setScenario]=useState('产品网站')
+ const [layout,setLayout]=useState(['cn','global'].includes(scope)?'list':'grid'),[limit,setLimit]=useState(12)
  const [favorites,setFav]=useState(()=>{const f=read(prefKey,[]);return Array.isArray(f)?[...new Set(f.filter(x=>typeof x==='number'&&byId(x)))]:[]})
  const [saved,setSaved]=useState(false),[ids,setIds]=useState([])
  const [modal,setModal]=useState(item?{type:'detail',d:item}:null),[toast,setToast]=useState('')
  const [menu,setMenu]=useState(false),[night,setNight]=useState(()=>read(themeKey,false)===true)
  const [filters,setFilters]=useState(false)
  const input=useRef(null),opener=useRef(null),filterEl=useRef(null),top=useRef(null),nav=useRef(null)
+ const repoHits=useMemo(()=>q.trim()?matchRepo(q).length:0,[q])
  const list=useMemo(()=>{
   const term=q.trim().toLowerCase()
-  const matches=term?searcher.search(term).map(r=>r.item):data
-  const result=matches.filter(d=>(!saved||favorites.includes(d.id))&&(cat==='全部'||cat===d.category)&&(status===statuses[0]||status===d.status)&&(!github||d.github))
+  const matches=lookup(term)
+  const result=matches.filter(d=>(scope==="all"||(scope==="chosen"?!d.group:d.group===(scope==="cn"?"中国":"海外")))&&(!saved||favorites.includes(d.id))&&(cat==='全部'||cat===d.category)&&(status===statuses[0]||status===d.status)&&(!github||d.github))
   if(sort==='name')result.sort((a,b)=>a.name.localeCompare(b.name,'en'))
   if(sort==='stars')result.sort((a,b)=>(b.stars??-1)-(a.stars??-1))
   if(sort==='latest')result.sort((a,b)=>b.id-a.id)
   if(sort==='rank'&&!term)result.sort((a,b)=>rank(a)-rank(b))
   return result
- },[q,cat,status,sort,saved,favorites,github])
+ },[q,cat,status,sort,saved,favorites,github,scope])
  const active=q.trim()||cat!==categories[0]||status!==statuses[0]||github
  const inCollection=viewPage==='explore'
  useEffect(()=>{document.documentElement.dataset.theme=night?'dark':'light';store(themeKey,night)},[night])
- useEffect(()=>{setLimit(12)},[q,cat,sort,status,github,saved])
+ useEffect(()=>{setLimit(12)},[q,cat,sort,status,github,saved,scope])
  useEffect(()=>{if(toast){const id=setTimeout(()=>setToast(''),2700);return()=>clearTimeout(id)}},[toast])
  useEffect(()=>{
   const p=new URLSearchParams()
   if(inCollection){
+   if(scope!=='all')p.set('scope',scope)
    if(q)p.set('q',q)
    if(cat!=='全部')p.set('category',cat)
    if(status!==statuses[0])p.set('status',status)
    if(sort!=='rank')p.set('sort',sort)
    if(github)p.set('github','1')
   }
+  if(viewPage==='repos'&&repoQ)p.set('repo',repoQ)
   if(modal?.d)p.set('item',modal.d.id)
   const hash=inCollection?(location.hash==='#explore'?'#explore':''):'#'+viewPage
   try{history.replaceState(null,'',location.pathname+(p.size?'?'+p:'')+hash)}catch{}
- },[q,cat,status,sort,github,modal,viewPage])
+ },[q,cat,status,sort,github,modal,viewPage,scope,repoQ])
  useEffect(()=>{
   const keyboard=e=>{
    if(e.key==='Escape'){setFilters(false);setMenu(false)}
@@ -97,12 +118,21 @@ function App(){
  function go(k,saveView=false){
   setToast('')
   if(k==='explore'&&viewPage==='explore'&&!saveView&&!saved&&location.hash==='#explore')history.replaceState(null,'',location.pathname+location.search)
-  if(k!==viewPage||saved!==saveView){history.pushState(null,'',location.pathname+(saveView||k==='explore'?'':'#'+k))}
+  if(k!==viewPage||saved!==saveView){try{history.pushState(null,'',location.pathname+(saveView||k==='explore'?'':'#'+k))}catch{}}
   setPage(k);setSaved(saveView);setMenu(false);setFilters(false)
   if(saveView||saved)reset()
   window.scrollTo({top:0,behavior:'instant'})
  }
- function reset(){setStatus(statuses[0]);setCat('全部');setQ('');setSort('rank');setGithub(false);setFilters(false)}
+ function shelf(k){reset();setScope(k);setLimit(12);setLayout(['cn','global'].includes(k)?'list':'grid');search()}
+ function browse(str){setRepoQ(str);go('repos')}
+ function brief(d){
+  const next=[...custom]
+  if(!next.some(x=>x.url===d.url))next.push(d)
+  setCustom(next);setModal(null);go('studio')
+  const mapped={'3D':'3D 展厅','2D':'2D 游戏','动效':'交互动效','组件框架':'组件库'}[d.category]
+  if(mapped&&!project&&!custom.length){setScenario(mapped);setExcluded([])}
+ }
+ function reset(){setScope('all');setStatus(statuses[0]);setCat('全部');setQ('');setSort('rank');setGithub(false);setFilters(false)}
  function open(value){
   setToast('')
   if(!modal)opener.current=menu?nav.current.querySelector('.mobile'):document.activeElement
@@ -126,14 +156,14 @@ function App(){
   try{await navigator.clipboard.writeText(address);setToast('项目链接已复制')}catch{window.prompt('复制项目链接',address)}
  }
  function download(key){
-  const content=key==='chart'?chartMD():key==='json'?JSON.stringify(data,null,2):markdown(key==='favorites'?data.filter(d=>favorites.includes(d.id)):data)
-  const name={chart:'GitHub热榜20.md',all:'全球设计资源60.md',favorites:'我的收藏.md',json:'全球设计资源60.json'}[key]
+  const content=key==='legacy'?JSON.stringify(legacy,null,2):key==='index'?JSON.stringify(indexed):key==='chart'?chartMD():key==='json'?JSON.stringify(data,null,2):markdown(key==='favorites'?data.filter(d=>favorites.includes(d.id)):data)
+  const name={legacy:'原始双库400.json',index:'GitHub项目索引.json',chart:'GitHub热榜20.md',all:'全球设计资源.md',favorites:'我的收藏.md',json:'全球设计资源.json'}[key]
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([content],{type:key==='json'?'application/json':'text/markdown;charset=utf-8'}))
+  a.href=URL.createObjectURL(new Blob([content],{type:['index','legacy','json'].includes(key)?'application/json':'text/markdown;charset=utf-8'}))
   a.download='形序-'+name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
  }
  function search(){requestAnimationFrame(()=>top.current?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}))}
- const searchField=<form role="search" onSubmit={e=>{e.preventDefault();search()}}><Search size={23}/><input type="search" id="search" aria-label="搜索设计系统" maxLength={128} placeholder="搜索设计系统、组件或关键词" ref={input} value={q} onChange={e=>setQ(e.target.value)}/>{q?<><button type="button" className="icon" aria-label="清除搜索" onClick={()=>{setQ('');input.current.focus()}}><X size={18}/></button><button className="round blue" aria-label="查看搜索结果"><ArrowRight size={19}/></button></>:<button type="button" className="key" onClick={()=>input.current.focus()} aria-label="聚焦搜索">{/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</button>}</form>
+ const searchField=<form role="search" onSubmit={e=>{e.preventDefault();search()}}><Search size={23}/><input type="search" id="search" aria-label="搜索设计系统" maxLength={128} placeholder="搜索规范、组件、动效或 GitHub 项目" ref={input} value={q} onChange={e=>{setQ(e.target.value)}}/>{q?<><button type="button" className="icon" aria-label="清除搜索" onClick={()=>{setQ('');input.current.focus()}}><X size={18}/></button><button className="round blue" aria-label="查看搜索结果"><ArrowRight size={19}/></button></>:<button type="button" className="key" onClick={()=>input.current.focus()} aria-label="聚焦搜索">{/Mac|iPhone|iPad/.test(navigator.platform)?'⌘':'Ctrl'} K</button>}</form>
  return <div className={ids.length?'app comparing':'app'} id="top">
   <a className="skip" href="#main">跳到核心内容</a>
   <header className="topbar" ref={nav}><div className="shell navbar">
@@ -150,14 +180,15 @@ function App(){
    {inCollection?<>{!saved?<section className="hero">
     <div className="artpiece left"><img src={stackArt} alt=""/></div><div className="artpiece right"><img src={wheelArt} alt=""/></div>
     <div className="hero-inner"><h1>全球设计系统<span>索引</span></h1>
-     <p>探索 60 份设计指南、组件库与开源工具</p>
+     <p>从设计规范、组件库到动效、2D 与 3D</p>
      {searchField}
-     <div className="suggest"><span>热门搜索</span>{['Apple','Material','React','无障碍'].map(t=><button key={t} onClick={()=>{reset();setQ(t);search()}}>{t}</button>)}</div>
+     <div className="suggest jump"><button onClick={()=>shelf('cn')}>中国 200</button><i/><button onClick={()=>shelf('global')}>海外 200</button><i/><button onClick={()=>browse(q)}><Github size={15}/> {pretty(indexed.rows.length)} 项目</button><i/><button onClick={()=>go('studio')}>AI 工作台 <ArrowRight size={14}/></button></div>
     </div>
    </section>:<div className="shell saved-head"><button className="back" onClick={()=>go('explore')}>返回全部资源</button><h1>我的收藏</h1>{searchField}</div>}
    <section className="shell library" id="explore" ref={top}>
-    <div className="row toolbar"><h2 aria-live="polite">{active?'搜索结果':saved?'已收藏':'精选资源'}<small>{list.length}</small></h2>
+    <div className="row toolbar"><h2 aria-live="polite">{active?'搜索结果':saved?'已收藏':scope==='cn'?'中国原库':scope==='global'?'海外原库':shelfNames[scope]}<small>{list.length}</small></h2>
     <div className="controls">
+     {!saved&&<label className="sort source-picker">{scope==='all'?'资源范围':shelfNames[scope]}<ChevronDown size={15}/><select aria-label="资源范围" value={scope} onChange={e=>{setScope(e.target.value);setLimit(12);setLayout(['cn','global'].includes(e.target.value)?'list':'grid')}}>{Object.entries(shelfNames).map(([k,n])=><option key={k} value={k}>{n} · {k==='all'?data.length:k==='chosen'?curated.length:200}</option>)}</select></label>}
      <div className="filter-anchor" ref={filterEl}>
      <button aria-expanded={filters} className={github||status!==statuses[0]?'enabled':''} onClick={()=>setFilters(!filters)}><SlidersHorizontal size={16}/>筛选</button>
      {filters&&<div className="popover">
@@ -169,15 +200,17 @@ function App(){
      <label className="sort">{sorts[sort]}<ChevronDown size={15}/><select aria-label="排序方式" value={sort} onChange={e=>setSort(e.target.value)}>{Object.entries(sorts).map(([key,value])=><option value={key} key={key}>{value}</option>)}</select></label>
      <div className="segments">{[LayoutGrid,List].map((Icon,i)=><button className="icon" key={i} aria-label={i?'列表视图':'卡片视图'} aria-pressed={layout===(i?'list':'grid')} onClick={()=>setLayout(i?'list':'grid')}><Icon size={17}/></button>)}</div>
     </div></div>
-    <div className="categories" role="group" aria-label="资源类别">{categories.map(c=><button key={c} aria-pressed={c===cat} onClick={()=>setCat(c)}>{c}</button>)}</div>
+    <div className="categories" role="group" aria-label="资源类别">{categories.map(c=><button key={c} aria-pressed={c===cat} onClick={()=>setCat(c)}>{catNames[c]||c}</button>)}</div>
+    {scope!=='all'&&<div className="scope-info"><span>{scope==='chosen'?'原有 60 项与新增的 109 项设计实践。':scope==='cn'?'沿用原库中国组的顺序、名称和网址。':'沿用原库「全球」组，含中国团队，序号与评分保留原值。'}</span><button onClick={()=>shelf('all')}>全部资源 <X size={14}/></button></div>}
     {active&&<div className="applied">{[[q.trim()&&'“'+q.trim()+'”',()=>setQ('')],[github&&'GitHub',()=>setGithub(false)],[status!==statuses[0]&&status,()=>setStatus(statuses[0])]].map(([txt,remove],i)=>txt&&<button key={i} onClick={remove}>{txt}<X size={14}/></button>)}<button onClick={reset}>重置筛选</button></div>}
-    {list.length?<><div className={'resources '+layout}>{list.slice(0,limit).map(d=><Resource key={d.id} {...{d,open,save,pick,saved:favorites.includes(d.id),picked:ids.includes(d.id)}}/>)}</div>
-     <div className="continuation">{list.length>limit?<button className="secondary" onClick={()=>setLimit(limit+12)}>加载更多 <span>{limit} / {list.length}</span><ChevronDown size={17}/></button>:<button className="secondary" onClick={()=>window.scrollTo(0,0)}>回到顶部 <ChevronUp size={17}/></button>}</div></>:<div className="empty"><ScanSearch size={36}/><h3>{saved&&!favorites.length?'还没有收藏的资源':'没有找到匹配的资源'}</h3><p>{saved&&!favorites.length?'点击项目右上角的书签即可收藏。':'试着缩短关键词，或清除已选的筛选条件。'}</p><button className="primary" onClick={()=>{reset();go('explore')}}>浏览全部资源</button></div>}
-   </section></>:viewPage==='github'?<Chart/>:<Routes open={open}/>}
+    {q.trim()&&!saved&&<button className="cross" onClick={()=>browse(q)}><Github size={18}/>{repoHits?'另有 '+pretty(repoHits)+' 个 GitHub 项目匹配':'在 GitHub 继续搜索'}<ArrowRight size={17}/></button>}
+    {list.length?<><div className={'resources '+layout}>{list.slice(limit-12,limit).map(d=><Resource key={d.id} {...{d,open,save,pick,saved:favorites.includes(d.id),picked:ids.includes(d.id)}}/>)}</div>
+     <div className="continuation">{list.length>12&&<><button className="secondary" disabled={limit===12} onClick={()=>{setLimit(limit-12);search()}}>上一页</button><select aria-label="资源页码" value={limit} onChange={e=>{setLimit(+e.target.value);search()}}>{Array.from({length:Math.ceil(list.length/12)},(_,i)=><option key={i} value={(i+1)*12}>{i+1} / {Math.ceil(list.length/12)}</option>)}</select></>}{list.length>limit?<button className="secondary" onClick={()=>{setLimit(limit+12);search()}}>下一页 <ArrowRight size={16}/></button>:<button className="secondary" onClick={()=>window.scrollTo(0,0)}>回到顶部 <ChevronUp size={17}/></button>}</div></>:<div className="empty"><ScanSearch size={36}/><h3>{saved&&!favorites.length?'还没有收藏的资源':'没有找到匹配的资源'}</h3><p>{saved&&!favorites.length?'点击项目右上角的书签即可收藏。':'试着缩短关键词，或清除已选的筛选条件。'}</p><button className="primary" onClick={()=>{reset();go('explore')}}>浏览全部资源</button></div>}
+   </section></>:viewPage==='repos'?<Explorer {...{repoQ,setRepoQ,brief}}/>:viewPage==='studio'?<Studio {...{rules,setRules,excluded,setExcluded,custom,setCustom,project,setProject,scenario,setScenario,favorites,ids,setToast,go}}/>:viewPage==='github'?<Chart/>:<Routes open={open}/>}
   </main>
   <footer className="shell"><div><button onClick={()=>open({type:'about'})}>关于形序</button><External url={repo}>GitHub 源码 <ArrowUpRight size={14}/></External><button onClick={()=>open({type:'download'})}>下载清单</button></div><span>资料更新于 2026 年 12 月 13 日</span></footer>
   {!!ids.length&&<div className="tray"><strong>已选 {ids.length}/3</strong><div>{ids.map(id=><button key={id} aria-label={'移除 '+byId(id).name} onClick={()=>pick(id)}><Mark item={byId(id)}/><span>{byId(id).name}</span><X size={14}/></button>)}</div><button onClick={()=>setIds([])}>清空</button><button className="primary" disabled={ids.length<2} onClick={()=>open({type:'compare'})}>开始对比</button></div>}
-  <Panels {...{modal,open,close:()=>setModal(null),restore,download,share,pick,save,favorites,ids}}/>
+  <Panels {...{modal,open,brief,close:()=>setModal(null),restore,download,share,pick,save,favorites,ids}}/>
   {toast&&<div className="toast" role="status">{toast}</div>}
  </div>
 }

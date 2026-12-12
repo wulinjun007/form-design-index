@@ -8,7 +8,7 @@
     {
       "repo": "donnemartin/system-design-primer",
       "url": "https://github.com/donnemartin/system-design-primer",
-      "stars": 380180,
+      "stars": 380190,
       "use": "后端架构与面试资料。名称相近，主题与界面规范无关，未收入精选。",
       "language": "Python",
       "rank": 1
@@ -16,7 +16,7 @@
     {
       "repo": "VoltAgent/awesome-design-md",
       "url": "https://github.com/VoltAgent/awesome-design-md",
-      "stars": 139595,
+      "stars": 139632,
       "use": "用 Markdown 整理品牌视觉规律，适合比较文档结构。属于社区解读。",
       "language": "文档",
       "rank": 2
@@ -24,7 +24,7 @@
     {
       "repo": "Leonxlnx/taste-skill",
       "url": "https://github.com/Leonxlnx/taste-skill",
-      "stars": 128643,
+      "stars": 128674,
       "use": "浏览器自检和视觉参考工作流，可用来设计页面审阅步骤。",
       "language": "JavaScript",
       "rank": 3
@@ -40,7 +40,7 @@
     {
       "repo": "saadeghi/daisyui",
       "url": "https://github.com/saadeghi/daisyui",
-      "stars": 43188,
+      "stars": 43189,
       "use": "用语义类名和主题变量切换表单控件外观。",
       "language": "JavaScript",
       "rank": 5
@@ -56,7 +56,7 @@
     {
       "repo": "onlook-dev/onlook",
       "url": "https://github.com/onlook-dev/onlook",
-      "stars": 28289,
+      "stars": 28291,
       "use": "适合研究可视化编辑界面如何映射到前端组件。",
       "language": "TypeScript",
       "rank": 7
@@ -64,7 +64,7 @@
     {
       "repo": "gztchan/awesome-design",
       "url": "https://github.com/gztchan/awesome-design",
-      "stars": 17895,
+      "stars": 17896,
       "use": "跨领域的设计资源目录，适合继续找图形与字体资源。",
       "language": "文档",
       "rank": 8
@@ -120,7 +120,7 @@
     {
       "repo": "DouyinFE/semi-design",
       "url": "https://github.com/DouyinFE/semi-design",
-      "stars": 10694,
+      "stars": 10697,
       "use": "对照主题配置、设计变量与 React 组件之间的关系。",
       "language": "TypeScript",
       "rank": 15
