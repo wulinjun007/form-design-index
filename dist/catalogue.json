@@ -20,7 +20,19 @@
       "组件行为",
       "设计变量"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "尝试给订单表增加多选。记录未选择、部分选择和全选时，工具栏上的操作分别如何变化。",
+    "aliases": "碳设计系统",
+    "related": [
+      {
+        "name": "数据表格",
+        "url": "https://carbondesignsystem.com/components/data-table/usage/"
+      }
+    ],
+    "access": "",
+    "github": "carbon-design-system/carbon",
+    "stars": 9687,
+    "license": "Apache-2.0"
   },
   {
     "id": 2,
@@ -34,7 +46,7 @@
     "url": "https://m3.material.io/",
     "source": "https://github.com/material-components/material-web",
     "sourceLabel": "Material Web",
-    "description": "色彩体系、交互状态、动效、布局与组件规范",
+    "description": "动态配色、动效与组件交互状态",
     "sourceNote": "[Material Web](https://github.com/material-components/material-web) · 开源 Web 实现已进入维护模式",
     "status": "实现维护中",
     "note": "Material Web 实现处于维护模式。Material Design 3 规范和其他平台实现应分别判断。",
@@ -43,7 +55,23 @@
       "交互状态",
       "动效"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "挑一个主色，分别比较浅色和深色模式下按钮表面、文字和容器的颜色角色。",
+    "aliases": "谷歌 安卓 Android Material You",
+    "related": [
+      {
+        "name": "颜色系统",
+        "url": "https://m3.material.io/styles/color/overview"
+      },
+      {
+        "name": "按钮设计",
+        "url": "https://m3.material.io/components/buttons/overview"
+      }
+    ],
+    "access": "",
+    "github": "material-components/material-web",
+    "stars": 11534,
+    "license": "Apache-2.0"
   },
   {
     "id": 3,
@@ -57,7 +85,7 @@
     "url": "https://fluent2.microsoft.design/",
     "source": "https://github.com/microsoft/fluentui",
     "sourceLabel": "Fluent UI",
-    "description": "多平台一致性、基础样式、组件与无障碍",
+    "description": "跨平台布局、控件与无障碍设计",
     "sourceNote": "[Fluent UI](https://github.com/microsoft/fluentui) · 开源 Web 实现",
     "status": "开源",
     "note": "",
@@ -66,7 +94,23 @@
       "基础样式",
       "组件与无障碍"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "把同一组操作放进宽屏和窄屏工具栏，找出哪些操作应该折叠或移到更多菜单。",
+    "aliases": "微软 Windows",
+    "related": [
+      {
+        "name": "布局指南",
+        "url": "https://fluent2.microsoft.design/layout"
+      },
+      {
+        "name": "色彩指南",
+        "url": "https://fluent2.microsoft.design/color"
+      }
+    ],
+    "access": "",
+    "github": "microsoft/fluentui",
+    "stars": 20472,
+    "license": null
   },
   {
     "id": 4,
@@ -89,7 +133,14 @@
       "组件状态",
       "主题与可访问性"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "观察专业编辑器切换主题时，图标、画布和浮层如何保持层级。",
+    "aliases": "奥多比",
+    "related": [],
+    "access": "",
+    "github": "adobe/react-spectrum",
+    "stars": 16133,
+    "license": "Apache-2.0"
   },
   {
     "id": 5,
@@ -112,7 +163,19 @@
       "企业后台",
       "复杂表单与表格"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "给客户列表加列筛选和批量编辑，记录筛选后选中行的保留策略。",
+    "aliases": "蚂蚁 阿里巴巴 antd",
+    "related": [
+      {
+        "name": "表格组件",
+        "url": "https://ant.design/components/table-cn"
+      }
+    ],
+    "access": "",
+    "github": "ant-design/ant-design",
+    "stars": 100565,
+    "license": "MIT"
   },
   {
     "id": 6,
@@ -135,7 +198,14 @@
       "语义化设计变量",
       "内容与交互模式"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "给协作消息增加警告状态，比较语义颜色和直接指定色值的维护成本。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "stars": null,
+    "github": null,
+    "license": null
   },
   {
     "id": 7,
@@ -149,7 +219,7 @@
     "url": "https://developer.apple.com/design/human-interface-guidelines/",
     "source": null,
     "sourceLabel": null,
-    "description": "平台交互原则、布局、输入方式与体验一致性",
+    "description": "布局、界面材质与多设备交互规范",
     "sourceNote": "公开设计规范；不提供与 HIG 对应的完整开源组件库",
     "status": "公开规范",
     "note": "这是 Apple 官方公开设计指南，没有对应的完整开源组件库。",
@@ -158,7 +228,27 @@
       "布局",
       "输入方式与体验一致性"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "以同一个设置页为例，比较手机与桌面端的布局、返回操作和材料层次。",
+    "aliases": "苹果 iPhone iPad iOS macOS Human Interface Guidelines 交互规范",
+    "related": [
+      {
+        "name": "界面布局",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/layout"
+      },
+      {
+        "name": "界面材质",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/materials"
+      },
+      {
+        "name": "设计资源",
+        "url": "https://developer.apple.com/design/resources/"
+      }
+    ],
+    "access": "",
+    "stars": null,
+    "github": null,
+    "license": null
   },
   {
     "id": 8,
@@ -181,7 +271,19 @@
       "错误提示",
       "研究依据"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "提交带有两项错误的表单，检查页面顶部摘要如何带用户回到出错字段。",
+    "aliases": "",
+    "related": [
+      {
+        "name": "错误摘要",
+        "url": "https://design-system.service.gov.uk/components/error-summary/"
+      }
+    ],
+    "access": "",
+    "github": "alphagov/govuk-frontend",
+    "stars": 1490,
+    "license": "MIT"
   },
   {
     "id": 9,
@@ -204,7 +306,14 @@
       "设计原则",
       "组件与无障碍"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "拆开一张政府服务卡，标记标题、正文、链接和辅助说明的顺序。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "uswds/uswds",
+    "stars": 7261,
+    "license": null
   },
   {
     "id": 10,
@@ -227,7 +336,14 @@
       "复杂业务界面",
       "组件规范"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "比较客户记录详情与编辑状态，把查看权限和编辑权限的差别写成组件规则。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "salesforce-ux/design-system",
+    "stars": 3699,
+    "license": null
   },
   {
     "id": 11,
@@ -250,7 +366,14 @@
       "产品与品牌界面",
       "设计变量"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "选一个仓库列表，对照 Primer 的产品组件与品牌页面，找出两者的字体和间距差异。",
+    "aliases": "代码托管",
+    "related": [],
+    "access": "",
+    "github": "primer/react",
+    "stars": 3953,
+    "license": "MIT"
   },
   {
     "id": 12,
@@ -273,7 +396,14 @@
       "平台内多场景一致性",
       "Web Components"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "跟着当前文档搭一张商品编辑表单，把旧 React 示例单独记录为迁移参考。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "Shopify/polaris-react-archive",
+    "stars": 6143,
+    "license": null
   },
   {
     "id": 13,
@@ -296,7 +426,14 @@
       "资源管理",
       "数据密集型流程"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "从一个资源管理页面开始，画出筛选、选中资源、批量操作和取消的流程。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "cloudscape-design/components",
+    "stars": 2704,
+    "license": "Apache-2.0"
   },
   {
     "id": 14,
@@ -319,7 +456,14 @@
       "内容规范",
       "组件与产品模式"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "选一条合并请求，区分状态标签、可执行操作与协作提醒的表达方式。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "stars": null,
+    "github": null,
+    "license": null
   },
   {
     "id": 15,
@@ -342,7 +486,14 @@
       "表格",
       "筛选"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "对照搜索结果表和过滤器，列出无匹配、请求失败以及数据为空时的不同提示。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "elastic/eui",
+    "stars": 6387,
+    "license": null
   },
   {
     "id": 16,
@@ -365,7 +516,14 @@
       "复杂表格",
       "向导"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "以批量删除为例，记录选择范围、影响说明、确认和失败重试分别出现在哪里。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "patternfly/patternfly",
+    "stars": 825,
+    "license": "MIT"
   },
   {
     "id": 17,
@@ -387,7 +545,14 @@
       "React 组件组合",
       "设计语言到组件实现"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "在同一个输入框里替换图标和尾部操作，查看组件组合对默认行为的影响。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "uber/baseweb",
+    "stars": 9044,
+    "license": "MIT"
   },
   {
     "id": 18,
@@ -410,7 +575,14 @@
       "视觉一致性",
       "React 组件规范"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "观察内容流中的卡片，记录图片比例变化时标题和操作按钮如何对齐。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "pinterest/gestalt",
+    "stars": 4388,
+    "license": "Apache-2.0"
   },
   {
     "id": 19,
@@ -433,7 +605,14 @@
       "内容策略",
       "组件组合模式"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "在客服会话里同时安排客户信息与消息操作，区分主操作和次要操作。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "zendeskgarden/react-components",
+    "stars": 1112,
+    "license": "Apache-2.0"
   },
   {
     "id": 20,
@@ -455,7 +634,14 @@
       "可访问组件",
       "设计变量与产品一致性"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "挑一个消息提示组件，检查它如何用文字、图标和颜色共同传递信息。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "twilio-labs/paste",
+    "stars": 485,
+    "license": "MIT"
   },
   {
     "id": 21,
@@ -478,7 +664,14 @@
       "组件体系",
       "设计变量"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "拿员工资料页做练习，把字段、帮助信息和校验反馈分为可复用的小组件。",
+    "aliases": "",
+    "related": [],
+    "access": "官网本次请求返回 403，可先通过 GitHub 查阅资料。",
+    "github": "Workday/canvas-kit",
+    "stars": 372,
+    "license": "Apache-2.0"
   },
   {
     "id": 22,
@@ -501,7 +694,14 @@
       "信息层级",
       "React 组件"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "对比分段行程的时间与价格，标出转机信息和异常提示的阅读优先级。",
+    "aliases": "",
+    "related": [],
+    "access": "本次连接官网未成功，可先查阅 GitHub 仓库。",
+    "github": "kiwicom/orbit",
+    "stars": 1436,
+    "license": "MIT"
   },
   {
     "id": 23,
@@ -523,7 +723,14 @@
       "企业管理界面",
       "Angular 组件与无障碍"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "研究可展开表格行，记录展开、键盘定位和焦点切换的规则。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "vmware-clarity/ng-clarity",
+    "stars": 436,
+    "license": null
   },
   {
     "id": 24,
@@ -545,7 +752,14 @@
       "企业业务应用",
       "响应式控件与工程实现"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "把同一份业务数据放在桌面表格和小屏列表中，写下需要保留的核心字段。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "UI5/openui5",
+    "stars": 3335,
+    "license": "Apache-2.0"
   },
   {
     "id": 25,
@@ -568,7 +782,14 @@
       "品牌一致性",
       "跨框架组件与设计变量"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "对照不同屏幕下的车型介绍页，观察品牌字体、间距和导航的变化。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "porsche-design-system/porsche-design-system",
+    "stars": 747,
+    "license": null
   },
   {
     "id": 26,
@@ -591,7 +812,14 @@
       "易读内容",
       "表单与无障碍"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "重写一个健康信息问题，让帮助文字在用户填写前解释为什么需要该信息。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "nhsuk/nhsuk-frontend",
+    "stars": 690,
+    "license": "MIT"
   },
   {
     "id": 27,
@@ -614,7 +842,14 @@
       "双语网站",
       "公共服务模板"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "比较英语和法语标题长度，检查双语切换后导航与面包屑是否仍然清晰。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "wet-boew/GCWeb",
+    "stars": 122,
+    "license": null
   },
   {
     "id": 28,
@@ -637,7 +872,14 @@
       "响应式布局",
       "组件和页面模板"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "把服务公告套入不同内容模板，判断品牌元素和正文分别占多少空间。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "NSWGTP/nsw-design-system",
+    "stars": 92,
+    "license": "MIT"
   },
   {
     "id": 29,
@@ -660,7 +902,14 @@
       "组件",
       "原则与模板"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "寻找城市办事入口，记录按用户任务组织分类时的导航层级。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "City-of-Helsinki/helsinki-design-system",
+    "stars": 199,
+    "license": "MIT"
   },
   {
     "id": 30,
@@ -683,7 +932,14 @@
       "复杂表单",
       "设计变量与研究实践"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "把一份长申请拆成若干步，考虑中途保存与继续填写时的提示位置。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "navikt/aksel",
+    "stars": 187,
+    "license": "MIT"
   },
   {
     "id": 31,
@@ -706,7 +962,14 @@
       "主题复用",
       "组件与研究共享"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "选用同一个按钮结构，观察切换机构主题时有哪些设计变量会改变。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "nl-design-system/utrecht",
+    "stars": 33,
+    "license": "EUPL-1.2"
   },
   {
     "id": 32,
@@ -728,7 +991,14 @@
       "政府网站视觉语言",
       "组件与统一体验"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "比较两个政府服务页，区分始终保留的公共标识与可自定义的产品导航。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "GovTechSG/sgds",
+    "stars": 46,
+    "license": "MIT"
   },
   {
     "id": 33,
@@ -745,12 +1015,19 @@
     "description": "国家级设计规范、组件与品牌治理",
     "sourceNote": "[GitHub](https://github.com/GouvernementFR/dsfr) · 公开源码；受官方使用条款约束",
     "status": "许可需区分",
-    "note": "DSFR 的源码与设计资源适用官方使用条款；使用前应核对适用范围。",
+    "note": "DSFR 有专门的使用条款，使用前请核对官方适用范围。",
     "tags": [
       "国家级设计规范",
       "组件与品牌治理"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "分析服务页页眉和页脚中用于建立机构识别的元素，标明品牌使用边界。",
+    "aliases": "",
+    "related": [],
+    "access": "官网本次请求返回 403，可先通过 GitHub 查阅资料。",
+    "github": "GouvernementFR/dsfr",
+    "stars": 405,
+    "license": null
   },
   {
     "id": 34,
@@ -773,7 +1050,14 @@
       "表单",
       "基础样式与品牌一致性"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "设计一笔转账的金额输入，检查单位、格式、帮助说明和错误消息之间的关系。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "dnbexperience/eufemia",
+    "stars": 73,
+    "license": null
   },
   {
     "id": 35,
@@ -796,7 +1080,14 @@
       "Web Components",
       "设计变量"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "在地图上叠加工具条与属性面板，比较窄屏时各面板的收放策略。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "Esri/calcite-design-system",
+    "stars": 392,
+    "license": null
   },
   {
     "id": 36,
@@ -819,7 +1110,14 @@
       "多技术栈",
       "企业产品组件"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "对比同一个组件在 React、Vue 和小程序中的交互状态与参数命名。",
+    "aliases": "腾讯 微信",
+    "related": [],
+    "access": "",
+    "github": "Tencent/tdesign-react",
+    "stars": 985,
+    "license": "MIT"
   },
   {
     "id": 37,
@@ -841,7 +1139,14 @@
       "企业级设计开发协作",
       "组件与风格配置"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "尝试调整一套企业表单的间距与圆角，判断哪些差异应该进入主题配置。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "arco-design/arco-design",
+    "stars": 5789,
+    "license": "MIT"
   },
   {
     "id": 38,
@@ -864,7 +1169,14 @@
       "主题定制",
       "设计稿到代码"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "从一枚按钮的背景色逆向追到主题变量，记录设计稿与代码的对应关系。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "DouyinFE/semi-design",
+    "stars": 10694,
+    "license": null
   },
   {
     "id": 39,
@@ -887,7 +1199,14 @@
       "表单",
       "表格与业务组件"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "在筛选表单内使用日期选择器，梳理清空、重置和重新查询的顺序。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "element-plus/element-plus",
+    "stars": 27907,
+    "license": "MIT"
   },
   {
     "id": 40,
@@ -910,7 +1229,14 @@
       "主题定制",
       "TypeScript 实现"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "用一处主题配置同步调整按钮和输入框，找出仍然需要组件单独处理的状态。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "tusen-ai/naive-ui",
+    "stars": 18644,
+    "license": "MIT"
   },
   {
     "id": 41,
@@ -932,7 +1258,14 @@
       "Material 风格 React 组件",
       "主题与组件定制"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "对照 Material 规范，逐项检查按钮尺寸、颜色和变体在 React 中的使用方式。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "mui/material-ui",
+    "stars": 99482,
+    "license": "MIT"
   },
   {
     "id": 42,
@@ -955,7 +1288,14 @@
       "组件变体",
       "自建设计系统"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "先定义语义颜色，再补充按钮的尺寸与强调程度，测试不同组合。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "chakra-ui/chakra-ui",
+    "stars": 40795,
+    "license": "MIT"
   },
   {
     "id": 43,
@@ -977,7 +1317,14 @@
       "功能较完整的 React 组件",
       "表单与应用搭建"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "为注册表单加入密码提示和提交反馈，检查从输入到完成的状态顺序。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "mantinedev/mantine",
+    "stars": 32104,
+    "license": "MIT"
   },
   {
     "id": 44,
@@ -999,7 +1346,14 @@
       "将组件源码纳入项目",
       "定制自己的组件库"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "选一个对话框纳入自己的项目，列出能直接修改的外观和需要保留的交互行为。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "shadcn-ui/ui",
+    "stars": 130489,
+    "license": "MIT"
   },
   {
     "id": 45,
@@ -1021,7 +1375,19 @@
       "无预设样式的交互基础",
       "焦点管理与可访问性"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "只用键盘打开对话框、在控件间移动并关闭，确认焦点回到触发按钮。",
+    "aliases": "",
+    "related": [
+      {
+        "name": "对话框示例",
+        "url": "https://www.radix-ui.com/primitives/docs/components/dialog"
+      }
+    ],
+    "access": "",
+    "github": "radix-ui/primitives",
+    "stars": 19778,
+    "license": "MIT"
   },
   {
     "id": 46,
@@ -1044,7 +1410,14 @@
       "基础组件",
       "快速网站搭建"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "使用一组栅格布局三张内容卡，观察什么时候应该由三列切成单列。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "twbs/bootstrap",
+    "stars": 175185,
+    "license": "MIT"
   },
   {
     "id": 47,
@@ -1066,7 +1439,14 @@
       "Vue 组件体系",
       "Material 风格产品搭建"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "把一套设置页从桌面改为移动布局，检查导航抽屉和表单密度如何调整。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "vuetifyjs/vuetify",
+    "stars": 41063,
+    "license": null
   },
   {
     "id": 48,
@@ -1088,7 +1468,14 @@
       "设计变量的通用数据格式",
       "跨工具交换"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "为品牌色定义原始值和语义别名，试着用同一份数据描述浅色与深色主题。",
+    "aliases": "Design Token Tokens 令牌",
+    "related": [],
+    "access": "",
+    "github": "design-tokens/community-group",
+    "stars": 2202,
+    "license": null
   },
   {
     "id": 49,
@@ -1111,7 +1498,14 @@
       "状态展示",
       "隔离开发与测试"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "给一个异步按钮建立默认、加载、成功、失败四个独立示例，逐一检查。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "storybookjs/storybook",
+    "stars": 91936,
+    "license": "MIT"
   },
   {
     "id": 50,
@@ -1132,6 +1526,318 @@
     "tags": [
       "将同一套设计变量转换成不同平台所需的样式"
     ],
-    "checked": "2026-10-02"
+    "checked": "2026-12-13",
+    "exercise": "让同一个间距变量同时输出为网页样式与移动端资源，核对名称与单位。",
+    "aliases": "",
+    "related": [],
+    "access": "",
+    "github": "style-dictionary/style-dictionary",
+    "stars": 4936,
+    "license": "Apache-2.0"
+  },
+  {
+    "id": 51,
+    "name": "DADS",
+    "org": "日本数字厅",
+    "category": "公共服务",
+    "region": "日本",
+    "stack": "React",
+    "mark": "DA",
+    "color": "#0068d4",
+    "url": "https://design.digital.go.jp/dads/",
+    "source": "https://github.com/digital-go-jp/design-system-example-components-react",
+    "sourceLabel": "GitHub",
+    "status": "开源",
+    "description": "日本政务网站、日文排版与表单组件",
+    "note": "仓库提供日本数字厅的 React 示例组件。",
+    "sourceNote": "仓库提供日本数字厅的 React 示例组件。",
+    "tags": [
+      "日本政务网站",
+      "日文排版与表单组件"
+    ],
+    "exercise": "选一个需要日文假名的表单，研究标签、填写示例与输入错误如何排列。",
+    "aliases": "",
+    "checked": "2026-12-13",
+    "related": [],
+    "access": "",
+    "github": "digital-go-jp/design-system-example-components-react",
+    "stars": 701,
+    "license": "MIT"
+  },
+  {
+    "id": 52,
+    "name": "Obelisco v2",
+    "org": "布宜诺斯艾利斯市政府",
+    "category": "公共服务",
+    "region": "阿根廷",
+    "stack": "Web",
+    "mark": "OB",
+    "color": "#d99d00",
+    "url": "https://gcba.github.io/",
+    "source": "https://github.com/gcba/Obelisco-V2",
+    "sourceLabel": "GitHub",
+    "status": "公开源码",
+    "description": "西语市政服务、内容模块与页面模板",
+    "note": "仓库公开，具体使用条款请查阅项目说明。",
+    "sourceNote": "仓库公开，具体使用条款请查阅项目说明。",
+    "tags": [
+      "西语市政服务",
+      "内容模块与页面模板"
+    ],
+    "exercise": "对比西语服务入口和公告页面，观察长标题与按钮如何分配宽度。",
+    "aliases": "",
+    "checked": "2026-12-13",
+    "related": [],
+    "access": "",
+    "github": "gcba/Obelisco-V2",
+    "stars": 8,
+    "license": null
+  },
+  {
+    "id": 53,
+    "name": "DB UX",
+    "org": "德国铁路",
+    "category": "行业系统",
+    "region": "德国",
+    "stack": "Web Components / React / Vue / Angular",
+    "mark": "DB",
+    "color": "#de0019",
+    "url": "https://design-system.deutschebahn.com/",
+    "source": "https://github.com/db-ux-design-system/core-web",
+    "sourceLabel": "GitHub",
+    "status": "许可需区分",
+    "description": "交通品牌的设计变量与多框架组件",
+    "note": "用于研究德国铁路 Web 界面。组件和品牌资产需分别核对。",
+    "sourceNote": "用于研究德国铁路 Web 界面。组件和品牌资产需分别核对。",
+    "tags": [
+      "交通品牌的设计变量与多框架组件"
+    ],
+    "exercise": "把一个交通信息提示分别映射到 Web Components 和 React，比较组件接口。",
+    "aliases": "",
+    "checked": "2026-12-13",
+    "related": [],
+    "access": "",
+    "github": "db-ux-design-system/core-web",
+    "stars": 137,
+    "license": null
+  },
+  {
+    "id": 54,
+    "name": "afrigov",
+    "org": "afrigov 社区",
+    "category": "公共服务",
+    "region": "非洲",
+    "stack": "CSS",
+    "mark": "af",
+    "color": "#118262",
+    "url": "https://afrigov.dev/",
+    "source": "https://github.com/afrigov/afrigov",
+    "sourceLabel": "GitHub",
+    "status": "开源",
+    "description": "非洲公共服务网站、地区配色与轻量组件",
+    "note": "面向多国公共服务的社区工具，未标为政府统一规范。",
+    "sourceNote": "面向多国公共服务的社区工具，未标为政府统一规范。",
+    "tags": [
+      "非洲公共服务网站",
+      "地区配色与轻量组件"
+    ],
+    "exercise": "保留页面结构，只切换国家配色包，观察哪些信息仍需通过文字说明。",
+    "aliases": "",
+    "checked": "2026-12-13",
+    "related": [],
+    "access": "",
+    "github": "afrigov/afrigov",
+    "stars": 1,
+    "license": "MIT"
+  },
+  {
+    "id": 55,
+    "name": "WAI-ARIA APG",
+    "org": "W3C WAI",
+    "category": "平台规范",
+    "region": "全球",
+    "stack": "HTML / ARIA",
+    "mark": "W3",
+    "color": "#054c9d",
+    "url": "https://www.w3.org/WAI/ARIA/apg/",
+    "source": "https://github.com/w3c/aria-practices",
+    "sourceLabel": "GitHub",
+    "status": "公开规范",
+    "description": "键盘导航、焦点管理与无障碍交互示例",
+    "note": "APG 提供实践指导和示例。合规判定请查阅对应标准。",
+    "sourceNote": "APG 提供实践指导和示例。合规判定请查阅对应标准。",
+    "tags": [
+      "键盘导航",
+      "焦点管理与无障碍交互示例"
+    ],
+    "exercise": "沿着弹窗示例按 Tab 和 Shift+Tab，确认焦点循环与关闭后的返回位置。",
+    "aliases": "无障碍 键盘",
+    "checked": "2026-12-13",
+    "related": [
+      {
+        "name": "模态对话框",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+      },
+      {
+        "name": "标签页",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+      }
+    ],
+    "access": "",
+    "github": "w3c/aria-practices",
+    "stars": 1372,
+    "license": null
+  },
+  {
+    "id": 56,
+    "name": "daisyUI",
+    "org": "daisyUI 社区",
+    "category": "组件框架",
+    "region": "全球",
+    "stack": "Tailwind CSS",
+    "mark": "D",
+    "color": "#12a48b",
+    "url": "https://daisyui.com/",
+    "source": "https://github.com/saadeghi/daisyui",
+    "sourceLabel": "GitHub",
+    "status": "开源",
+    "description": "语义化类名、主题切换与表单外观",
+    "note": "",
+    "sourceNote": "开源",
+    "tags": [
+      "语义化类名",
+      "主题切换与表单外观"
+    ],
+    "exercise": "在切换两套主题后检查按钮与表单的语义色，记录需要调整的对比关系。",
+    "aliases": "",
+    "checked": "2026-12-13",
+    "related": [],
+    "access": "",
+    "github": "saadeghi/daisyui",
+    "stars": 43188,
+    "license": "MIT"
+  },
+  {
+    "id": 57,
+    "name": "Base UI",
+    "org": "MUI",
+    "category": "组件框架",
+    "region": "全球",
+    "stack": "React",
+    "mark": "B",
+    "color": "#17171a",
+    "url": "https://base-ui.com/",
+    "source": "https://github.com/mui/base-ui",
+    "sourceLabel": "GitHub",
+    "status": "开源",
+    "description": "无样式组件、组合接口与交互状态",
+    "note": "",
+    "sourceNote": "开源",
+    "tags": [
+      "无样式组件",
+      "组合接口与交互状态"
+    ],
+    "exercise": "为没有默认样式的选择器补上外观，逐项验证键盘、展开和选中状态。",
+    "aliases": "",
+    "checked": "2026-12-13",
+    "related": [],
+    "access": "",
+    "github": "mui/base-ui",
+    "stars": 11624,
+    "license": "MIT"
+  },
+  {
+    "id": 58,
+    "name": "Flowbite",
+    "org": "Themesberg",
+    "category": "组件框架",
+    "region": "全球",
+    "stack": "Tailwind CSS / JavaScript",
+    "mark": "F",
+    "color": "#2254e3",
+    "url": "https://flowbite.com/",
+    "source": "https://github.com/themesberg/flowbite",
+    "sourceLabel": "GitHub",
+    "status": "开源",
+    "description": "响应式布局、导航与交互组件",
+    "note": "开源核心库与商业模板的使用条件不同。",
+    "sourceNote": "开源核心库与商业模板的使用条件不同。",
+    "tags": [
+      "响应式布局",
+      "导航与交互组件"
+    ],
+    "exercise": "对比桌面导航和手机抽屉，分清 CSS 负责的布局与脚本控制的交互。",
+    "aliases": "",
+    "checked": "2026-12-13",
+    "related": [],
+    "access": "",
+    "github": "themesberg/flowbite",
+    "stars": 9416,
+    "license": "MIT"
+  },
+  {
+    "id": 59,
+    "name": "Android for Cars",
+    "org": "Google",
+    "category": "行业系统",
+    "region": "美国",
+    "stack": "车载设计指南",
+    "mark": "A",
+    "color": "#14794a",
+    "url": "https://developer.android.com/design/ui/cars/guides/foundations/design-principles",
+    "source": null,
+    "sourceLabel": "官方指南",
+    "status": "公开规范",
+    "description": "车载 HMI、驾驶注意力、中断与任务恢复",
+    "note": "这里收录 Android 官方车载设计原则。",
+    "sourceNote": "这里收录 Android 官方车载设计原则。",
+    "tags": [
+      "车载 HMI",
+      "驾驶注意力",
+      "中断与任务恢复"
+    ],
+    "exercise": "以车内选歌为例，画出任务中断后重新回到列表的路径，标出需要恢复的状态。",
+    "aliases": "汽车 HMI 智能座舱 驾驶 UX",
+    "checked": "2026-12-13",
+    "related": [],
+    "access": "",
+    "stars": null,
+    "github": null,
+    "license": null
+  },
+  {
+    "id": 60,
+    "name": "Xbox Accessibility",
+    "org": "Microsoft",
+    "category": "行业系统",
+    "region": "美国",
+    "stack": "游戏无障碍指南",
+    "mark": "X",
+    "color": "#118521",
+    "url": "https://learn.microsoft.com/en-us/gaming/accessibility/guidelines",
+    "source": null,
+    "sourceLabel": "官方指南",
+    "status": "公开规范",
+    "description": "游戏 UX、手柄导航、字幕与可访问性",
+    "note": "Xbox Accessibility Guidelines 可作为游戏交互设计与测试的参考。",
+    "sourceNote": "Xbox Accessibility Guidelines 可作为游戏交互设计与测试的参考。",
+    "tags": [
+      "游戏 UX",
+      "手柄导航",
+      "字幕与可访问性"
+    ],
+    "exercise": "仅用手柄浏览设置列表，记录当前焦点、返回路径以及不能抵达的控件。",
+    "aliases": "微软 Xbox XAG 游戏体验 手柄",
+    "checked": "2026-12-13",
+    "related": [
+      {
+        "name": "界面导航",
+        "url": "https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/112"
+      }
+    ],
+    "access": "",
+    "stars": null,
+    "github": null,
+    "license": null
   }
 ]
